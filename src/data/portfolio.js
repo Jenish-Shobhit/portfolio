@@ -56,14 +56,14 @@ export const PROJECTS = [
   {
     id: "codemap",
     name: "codeMap",
-    meta: "Rust · ratatui · tree-sitter · herdr plugin",
+    meta: "Rust · ratatui · Herdr plugin",
     img: `${PREVIEWS}/codemap-dark.png`,
     problem:
-      "Coding agents change more code in a turn than anyone reads line by line — and a diff never shows where the change sits in the codebase.",
+      "When an agent finished a turn, I wanted to see which edits came from that turn.",
     owned:
-      "Wrote it in Rust: a popup over the agent's pane with map, flowchart, turn-aware review and history. tree-sitter parsers for five languages, read-only by design — no refs, no stash, no index writes.",
+      "I built a Rust plugin that snapshots the worktree at turn boundaries and shows the diff over the agent's pane.",
     outcome:
-      "Paints the frame in under a millisecond, installs as a herdr plugin, and reviews what the agent just did without leaving the terminal.",
+      "I can review the changed lines and send comments back to the agent from the same pane.",
     live: { label: "Release", url: "https://github.com/Jenish-Shobhit/codeMap/releases/latest" },
     source: "https://github.com/Jenish-Shobhit/codeMap",
   },
@@ -213,14 +213,14 @@ export const DETAILS = {
     ],
   },
   codemap: {
-    tagline: "See where the change lives.",
+    tagline: "Review your agent’s last turn and send feedback without leaving Herdr.",
     accent: "#fbbf24",
-    stack: ["Rust", "ratatui", "tree-sitter", "herdr"],
+    stack: ["Rust", "ratatui", "Git", "Herdr"],
     chapters: [
-      ["The gap", "A diff never shows where the change sits."],
-      ["The popup", "Map, flowchart, turn-aware review and history over the agent's pane."],
-      ["Five parsers", "tree-sitter for five languages. Read-only by design."],
-      ["Sub-millisecond", "Paints a frame in under a millisecond."],
+      ["Turn checkpoints", "Compare the worktree before and after a turn."],
+      ["Review", "Open a changed file and step through its diff."],
+      ["Feedback", "Comment on a line and send the comments back to the agent together."],
+      ["Git history", "Open a commit to see which files and lines it changed."],
     ],
   },
   "visual-dsa": {
