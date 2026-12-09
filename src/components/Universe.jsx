@@ -14,11 +14,7 @@ export default function Universe() {
     let api = null;
     let cancelled = false;
     (async () => {
-      try {
-        await document.fonts?.load('700 120px "Space Grotesk"');
-      } catch (e) {
-        /* font api unavailable */
-      }
+      await document.fonts?.load('700 120px "Space Grotesk"').catch(() => null);
       try {
         const { createUniverse } = await import("../three/universe");
         if (cancelled) return;

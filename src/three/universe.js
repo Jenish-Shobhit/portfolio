@@ -174,7 +174,6 @@ export function createUniverse(container, { getMode, onLost, onReady }) {
   const resize = () => {
     const w = container.clientWidth;
     const h = container.clientHeight;
-    // DevTools and orientation changes can briefly give the canvas no size.
     if (w <= 0 || h <= 0) return;
     const rebuild = !stars || w !== s.w || Math.abs(h - s.h) > 120;
     s.w = w;

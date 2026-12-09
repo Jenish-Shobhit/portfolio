@@ -1,4 +1,3 @@
-// galaxy pose per section: x/y in half-viewports, z depth, s scale, tilt/roll radians, dim brightness
 export const SPACE = {
   top: { x: 0.5, y: -0.6, z: -700, s: 1.15, tilt: 1.3, roll: -0.35, dim: 0.5 },
   work: { x: 0.78, y: -0.62, z: -900, s: 1.3, tilt: 1.36, roll: -0.32, dim: 0.42 },
