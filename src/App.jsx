@@ -5,7 +5,7 @@ import Nav from "./components/Nav";
 import Universe from "./components/Universe";
 import Home from "./pages/Home";
 import ProjectPage from "./pages/ProjectPage";
-import { PROJECTS } from "./data/portfolio";
+import { pageTitle } from "./lib/pageTitle";
 import { scrollTop, startSmoothScroll } from "./lib/smoothScroll";
 
 function Curtain({ path }) {
@@ -22,8 +22,7 @@ function Shell() {
     if (!hash) scrollTop();
   }, [pathname, hash]);
   useEffect(() => {
-    const p = PROJECTS.find((x) => pathname === `/work/${x.id}`);
-    document.title = p ? `${p.name} — Jenish Shobhit` : "Jenish Shobhit";
+    document.title = pageTitle(pathname);
   }, [pathname]);
   return (
     <div className="relative min-h-screen text-foreground antialiased">
