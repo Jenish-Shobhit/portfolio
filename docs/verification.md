@@ -52,6 +52,7 @@ This update changes repository documentation, metadata, and maintenance configur
 ## Repository tooling verification — 2026-12-09
 
 - `npm run verify` passes on Node.js 22.14: lint, the root, portable, and GitHub Pages builds, and all four automated tests.
+- `npm ci` passes under npm 11.19 after adding `fsevents` and `@pkgjs/parseargs` to the lockfile. npm 10 accepted the lockfile without those optional dependencies; npm 11, which ships with Node.js 24, rejects it.
 - Lint covers 38 files. Probe snippets with a comment in JavaScript, JSX, CSS, and a GLSL shader string each fail it, and an inline `eslint-disable` directive does not suppress the failure.
 - The four shader strings are identical to the previous ones apart from the removed comment lines.
 - The Claude Code hook passes clean files, skips ignored output and files outside the repository, and blocks a file that contains a comment.
