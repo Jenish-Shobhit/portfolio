@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security and private reports
+    url: https://github.com/Jenish-Shobhit/portfolio/blob/main/SECURITY.md
+    about: Use the private reporting channels described in the security policy.
+  - name: Setup, troubleshooting, and support
+    url: https://github.com/Jenish-Shobhit/portfolio/blob/main/.github/SUPPORT.md
+    about: Find development documentation and the appropriate contact channel.

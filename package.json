@@ -3,7 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Jenish Shobhit's interactive developer portfolio, recovered and maintained independently.",
+  "description": "Jenish Shobhit's interactive engineering portfolio featuring native applications, developer tools, and AI systems.",
+  "author": "Jenish Shobhit",
+  "license": "MIT",
+  "homepage": "https://jenish-shobhit.github.io/portfolio/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jenish-Shobhit/portfolio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Jenish-Shobhit/portfolio/issues"
+  },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
