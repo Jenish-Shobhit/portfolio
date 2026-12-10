@@ -34,8 +34,9 @@ Jenish Shobhit's portfolio: a static React 18 site built with Vite and deployed 
 - `src/lib/`: scrolling, focus, navigation, and canvas helpers.
 - `tests/`: content, markup, and build-output checks.
 - `vite.config.js`: the root, Pages (`/portfolio/`), and portable build variants.
+- `.claude/agents/`: the two read-only pull request reviewers, `web-quality-reviewer` and `react-correctness-reviewer`.
 
-`docs/architecture.md`, `docs/building.md`, and `docs/QA.md` have the detail.
+`docs/architecture.md`, `docs/building.md`, `docs/QA.md`, and `docs/review.md` have the detail.
 
 ## Things that have gone wrong before
 
@@ -49,4 +50,5 @@ Jenish Shobhit's portfolio: a static React 18 site built with Vite and deployed 
 - Write commit subjects as Conventional Commits in the imperative mood, such as `fix: restore focus after closing the menu`. Explain why in the body.
 - Fill in `.github/pull_request_template.md`, and list only the checks that were actually run.
 - For visible changes, check the result in a browser against `docs/QA.md` first.
-- Open the pull request and stop. The owner merges.
+- After the `build` check passes, run `web-quality-reviewer`, then `react-correctness-reviewer`, independently. Fix blocking and should-fix findings in new commits, re-run the reviewer whose findings were fixed, and post the review record on the pull request. `docs/review.md` has the steps.
+- Do not merge until both reviewers approve and the owner has asked for the merge.

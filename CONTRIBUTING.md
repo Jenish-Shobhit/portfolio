@@ -43,6 +43,8 @@ For interaction or layout changes, use the relevant checks in [docs/QA.md](docs/
 
 `main` is protected. Changes land through pull requests only: direct pushes, force pushes, and merge commits are blocked, the `build` check must pass, and review conversations must be resolved. Merge with squash or rebase.
 
+Before merging, every pull request goes through the review in [docs/review.md](docs/review.md): two read-only Claude Code reviewer agents, one for web quality and one for React correctness, review it independently and one after the other. Fix blocking and should-fix findings in new commits, re-run the reviewer whose findings were fixed, and post the review record as a pull request comment. A pull request merges only after both reviewers approve, the `build` check is green, and the maintainer asks for the merge.
+
 Use concise Conventional Commit subjects, such as `fix: restore focus after closing mobile navigation` or `docs: clarify GitHub Pages setup`. Keep each change focused and include the problem, resulting behavior, relevant issue links, and checks actually performed. Add screenshots for visual changes.
 
 Do not commit generated `dist/` or `portable/` output, `node_modules/`, `.local/` artifacts, credentials, private screenshots, or unrelated changes. Update `package-lock.json` alongside dependency changes. Do not bump the package version unless the change calls for it.

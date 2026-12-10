@@ -12,3 +12,4 @@
 - [ ] Interaction or layout changes were checked in a browser, where applicable.
 - [ ] Documentation reflects any changed behavior or setup.
 - [ ] No generated builds, credentials, or private data are included.
+- [ ] Both reviewer agents approved the head commit and the review record is posted as a comment (see docs/review.md).
