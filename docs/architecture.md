@@ -10,7 +10,7 @@ The portfolio is a static React application built with Vite. It renders public c
 - `/work/:id` renders the shared `src/pages/ProjectPage.jsx` layout using the matching project record.
 - Other paths render the homepage.
 
-Hosted builds use `BrowserRouter` with Vite's configured base path. Files opened through `file:` use `HashRouter`. `src/lib/navigation.js` provides homepage section links for these contexts, and `src/lib/smoothScroll.js` manages scrolling and scroll locking.
+Hosted builds use `BrowserRouter` with Vite's configured base path. Files opened through `file:` use `HashRouter`. `src/lib/navigation.js` defines the case-study route pattern and provides homepage section links for these contexts, and `src/lib/smoothScroll.js` manages scrolling and scroll locking. The page title, the navigation bar, and the galaxy renderer decide whether a path is a case study with `caseStudyAt()` from that file. It uses React Router's `matchRoutes`, so it accepts the trailing slash GitHub Pages adds and decodes percent-encoded paths the same way `<Routes>` does; any path it does not resolve gets the homepage's navigation and galaxy, matching the homepage that `<Routes>` renders there.
 
 ## Content and assets
 
