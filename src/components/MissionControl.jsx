@@ -3,7 +3,7 @@ import SplitHeading from "./SplitHeading";
 import Reveal from "./Reveal";
 import { AGENTS, createOrbit } from "../lib/orbit";
 
-const LOOP = ["I write the brief.", "Agents build, one at a time.", "Nothing ships without my yes."];
+const LOOP = ["I write the brief.", "Agents build, one at a time.", "Two approvals, then it ships."];
 const PROOF = ["Claude Certified Architect", "D agent in production", "This site: now reviewed by two agents"];
 
 function useOrbit(canvasRef, setLog, setFocus) {
