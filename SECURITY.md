@@ -6,7 +6,7 @@ Security fixes target the current `main` branch and the website deployed from it
 
 ## Reporting a vulnerability
 
-Please do not disclose vulnerabilities in public issues. Use the repository's [private vulnerability reporting form](https://github.com/Jenish-Shobhit/portfolio/security/advisories/new) if enabled. If the form is unavailable, email [jenshobhit@gmail.com](mailto:jenshobhit@gmail.com) with the subject `Portfolio security report`.
+Please do not disclose vulnerabilities in public issues. Report them privately through [GitHub private vulnerability reporting](https://github.com/Jenish-Shobhit/portfolio/security/advisories/new).
 
 Include the affected URL or commit, browser and operating system, reproduction steps, and potential impact. Use a minimal example and omit credentials or private visitor information. Allow time to investigate and prepare a fix before publishing details.
 

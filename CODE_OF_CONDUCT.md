@@ -6,6 +6,6 @@ Harassment, discriminatory language, personal attacks, threats, and publication 
 
 ## Reporting and enforcement
 
-Report concerns privately to Jenish Shobhit at [jenshobhit@gmail.com](mailto:jenshobhit@gmail.com). Include links or relevant context without sharing unnecessary personal information. Reports will be handled confidentially as far as reasonably possible.
+Report concerns privately to Jenish Shobhit through the contact link on the [live website](https://jenish-shobhit.github.io/portfolio/). Include links or relevant context without sharing unnecessary personal information. Reports will be handled confidentially as far as reasonably possible.
 
 The maintainer may edit or remove inappropriate contributions, close discussions, or restrict participation when necessary to protect the community.
