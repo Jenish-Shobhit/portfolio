@@ -5,6 +5,7 @@ import Nav from "./components/Nav";
 import Universe from "./components/Universe";
 import Home from "./pages/Home";
 import ProjectPage from "./pages/ProjectPage";
+import { CASE_STUDY_PATH } from "./lib/navigation";
 import { pageTitle } from "./lib/pageTitle";
 import { scrollTop, startSmoothScroll } from "./lib/smoothScroll";
 
@@ -34,7 +35,7 @@ function Shell() {
       <div key={pathname} className="page-enter relative z-[1]">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/work/:id" element={<ProjectPage />} />
+          <Route path={CASE_STUDY_PATH} element={<ProjectPage />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </div>

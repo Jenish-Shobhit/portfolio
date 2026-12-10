@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { universeBus } from "../three/universeBus";
+import { caseStudyAt } from "../lib/navigation";
 
 export default function Universe() {
   const ref = useRef(null);
-  const { pathname } = useLocation();
-  const modeRef = useRef(pathname === "/" ? "home" : "page");
+  const mode = caseStudyAt(useLocation().pathname) ? "page" : "home";
+  const modeRef = useRef(mode);
   const [gen, setGen] = useState(0);
   const [failed, setFailed] = useState(false);
-  modeRef.current = pathname === "/" ? "home" : "page";
+
+  useEffect(() => {
+    modeRef.current = mode;
+  }, [mode]);
 
   useEffect(() => {
     let api = null;
