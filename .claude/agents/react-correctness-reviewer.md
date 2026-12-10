@@ -61,16 +61,21 @@ Builds, tests, and the read-only lint command below are allowed. Builds write on
 
 ### Running the compiler rules on changed files
 
-Run from the checkout under review. Replace `origin/main...HEAD` with the right range when reviewing a branch.
+Run from the checkout under review. Replace `origin/main...HEAD` with the right range when reviewing a branch. The rule list is the compiler-backed rules from the react.dev reference plus `void-use-memo`, which the installed plugin's `recommended-latest` preset adds. When the diff changes no JavaScript or JSX under `src/`, the command says so and exits without linting, because ESLint given no files would lint the whole repository and report pre-existing violations.
 
 ```sh
 node --input-type=module -e '
 import { ESLint } from "eslint";
-const names = ["purity", "refs", "immutability", "globals", "set-state-in-render", "set-state-in-effect", "static-components", "use-memo", "component-hook-factories", "preserve-manual-memoization", "unsupported-syntax", "error-boundaries", "incompatible-library"];
+const files = process.argv.slice(1);
+if (files.length === 0) {
+  console.log("No changed JavaScript or JSX files under src/; the compiler rules were not run.");
+  process.exit(0);
+}
+const names = ["purity", "refs", "immutability", "globals", "set-state-in-render", "set-state-in-effect", "static-components", "use-memo", "void-use-memo", "component-hook-factories", "preserve-manual-memoization", "unsupported-syntax", "error-boundaries", "incompatible-library"];
 const rules = Object.fromEntries(names.map((name) => [`react-hooks/${name}`, "error"]));
 const eslint = new ESLint({ overrideConfig: { files: ["src/**/*.{js,jsx}"], rules } });
-const results = await eslint.lintFiles(process.argv.slice(1));
-console.log(await (await eslint.loadFormatter("stylish")).format(results));
+const results = await eslint.lintFiles(files);
+console.log(await (await eslint.loadFormatter("stylish")).format(results) || `No violations in ${files.length} changed files.`);
 ' $(git diff --name-only --diff-filter=d origin/main...HEAD -- 'src/*.js' 'src/*.jsx')
 ```
 

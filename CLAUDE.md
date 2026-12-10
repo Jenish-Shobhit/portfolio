@@ -18,7 +18,7 @@ Jenish Shobhit's portfolio: a static React 18 site built with Vite and deployed 
 
 ## Rules
 
-- **No comments.** Do not write comments in JavaScript, JSX, CSS, GLSL shader strings, or HTML. `npm run lint` and `npm test` fail on them, and inline `eslint-disable` directives are switched off. Put intent in names, tests, commit messages, and `docs/`. Change lint behavior in `eslint.config.js`.
+- **No comments.** Do not write comments in JavaScript, JSX, CSS, GLSL shader strings, or HTML. `npm run lint` fails on them in JavaScript, JSX, CSS, and the shader strings, and `npm test` fails on `<!--` in `index.html`. Nothing checks inline `<script>` or `<style>` in `index.html`. Inline `eslint-disable` directives are switched off. Put intent in names, tests, commit messages, and `docs/`. Change lint behavior in `eslint.config.js`.
 - **Match the file you are in.** Use double quotes in `src/`, single quotes in `tests/` and `vite.config.js`, and two-space indentation. There is no formatter, so leave lines you are not changing alone.
 - Profile and project content lives in `src/data/portfolio.js`. Project claims are the owner's copy: fix errors, but do not invent or embellish.
 - Keep the site static. Ask before adding dependencies, analytics, or network calls.

@@ -52,8 +52,9 @@ This update changes repository documentation, metadata, and maintenance configur
 ## Repository tooling verification — 2026-12-09
 
 - `npm run verify` passes on Node.js 22.14: lint, the root, portable, and GitHub Pages builds, and all four automated tests.
-- `npm ci` passes under npm 11.19 after adding `fsevents` and `@pkgjs/parseargs` to the lockfile. npm 10 accepted the lockfile without those optional dependencies; npm 11, which ships with Node.js 24, rejects it.
-- Lint covers 38 files. Probe snippets with a comment in JavaScript, JSX, CSS, and a GLSL shader string each fail it, and an inline `eslint-disable` directive does not suppress the failure.
+- On 2026-12-09 the verification workflow ran `npm ci` under Node.js 24.22.3 with npm 11.19.1. It failed because the lockfile lacked the optional dependencies `fsevents` and `@pkgjs/parseargs` ([run 48373266483](https://github.com/Jenish-Shobhit/portfolio/actions/runs/48373266483)), and passed, along with every later step, once they were added ([run 48373773144](https://github.com/Jenish-Shobhit/portfolio/actions/runs/48373773144)). npm 10 accepted the lockfile without them; npm 11, which ships with Node.js 24, rejects it.
+- The workflows select Node.js 24 through `.nvmrc`, so the exact Node.js and npm releases follow GitHub's runner image, and the `actions/setup-node` step of each run logs them. On 2026-12-10 the verification workflow ran Node.js 24.23.0 with npm 11.21.3, and every step passed ([run 48546916173](https://github.com/Jenish-Shobhit/portfolio/actions/runs/48546916173)).
+- Probe snippets with a comment in JavaScript, JSX, CSS, and a GLSL shader string each fail lint, and an inline `eslint-disable` directive does not suppress the failure. On 2026-12-10, lint covered 40 files, counted with `npx eslint --format json .`; the count changes as files are added or removed.
 - The four shader strings are identical to the previous ones apart from the removed comment lines.
 - The Claude Code hook passes clean files, skips ignored output and files outside the repository, and blocks a file that contains a comment.
 - Google Chrome on macOS, with the GitHub Pages build served by `npm run preview:pages`: the particle name on the homepage and the galaxy on `/portfolio/work/paneflo/` render, and the console is empty after a reload.

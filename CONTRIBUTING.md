@@ -1,6 +1,6 @@
 # Contributing to the portfolio
 
-This is Jenish Shobhit's personal portfolio. Bug reports and suggestions that improve reliability, accessibility, performance, or documentation are welcome through the [issue forms](https://github.com/Jenish-Shobhit/portfolio/issues/new/choose). Pull requests are limited to the maintainer and repository collaborators, so propose a change in an issue. Profile details and project claims should remain accurate and approved by the maintainer.
+This is Jenish Shobhit's personal portfolio. Bug reports and suggestions that improve reliability, accessibility, performance, or documentation are welcome through the [issue forms](https://github.com/Jenish-Shobhit/portfolio/issues/new/choose). Only repository collaborators can open pull requests, and the maintainer is currently the only collaborator, so propose a change in an issue. Profile details and project claims should remain accurate and approved by the maintainer.
 
 The rest of this guide describes how changes are made.
 
@@ -17,7 +17,7 @@ See [docs/building.md](docs/building.md) for build variants and hosting requirem
 
 ## Code guidelines
 
-- Do not write comments in JavaScript, JSX, CSS, shader strings, or HTML. Lint and the tests fail on them, and inline `eslint-disable` directives are switched off. Put intent in names, tests, commit messages, and documentation.
+- Do not write comments in JavaScript, JSX, CSS, shader strings, or HTML. Lint fails on comments in JavaScript, JSX, CSS, and shader strings, and the tests fail on HTML comments (`<!--`) in `index.html`; nothing checks inline `<script>` or `<style>` in `index.html`. Inline `eslint-disable` directives are switched off. Put intent in names, tests, commit messages, and documentation.
 - Match the surrounding JavaScript, JSX, and CSS conventions; use two spaces for indentation. There is no formatter, so leave unrelated lines as they are.
 - Keep profile and project content in `src/data/portfolio.js` and shared case-study presentation in `src/pages/ProjectPage.jsx`.
 - Preserve keyboard access, visible focus, accessible labels, dialog focus containment, and focus restoration.

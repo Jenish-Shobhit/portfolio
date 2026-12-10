@@ -68,7 +68,7 @@ This runs `npm run lint`, `npm run build`, `npm run build:portable`, `npm test`,
 
 Lint covers JavaScript, JSX, and CSS. It rejects comments, including GLSL comments inside the shader strings, and ignores inline `eslint-disable` directives, so rule changes belong in `eslint.config.js`.
 
-The test suite checks that `index.html` has no comments, case-study content, sixteen PNG screenshots, root build assets, lazy-loaded animation output, exclusion of the former hosting runtime, and portable packaging. The final command verifies that the Pages variant builds successfully.
+The test suite checks that `index.html` has no HTML comments (`<!--`), case-study content, sixteen PNG screenshots, root build assets, lazy-loaded animation output, exclusion of the former hosting runtime, and portable packaging. The final command verifies that the Pages variant builds successfully.
 
 The [verification workflow](../.github/workflows/verify.yml) runs these steps on pull requests and pushes to `main`. Its `build` check is required before a pull request can merge. Use [QA.md](QA.md) for browser checks and [verification.md](verification.md) for previous results.
 

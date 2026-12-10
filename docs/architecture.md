@@ -28,7 +28,7 @@ The Mission Control visualization and D agent conversation are client-side illus
 
 `src/components/Universe.jsx` dynamically imports the Three.js renderer in `src/three/universe.js`. Particle sampling, shaders, and scroll states live in `src/three/`; `universeBus.js` coordinates the renderer with page content. Shaders are GLSL strings tagged with `glsl` so editors can highlight them. The renderer is emitted as a separate chunk in hosted builds. A readable fallback is available if initialization fails.
 
-Other Canvas interactions and lifecycle helpers live in `src/lib/`. Components clean up their listeners, observers, animation loops, and graphics instances on unmount. Reduced-motion behavior is handled in the renderer, scroll helper, and CSS.
+Other Canvas interactions and lifecycle helpers live in `src/lib/`. The rule is that components clean up their listeners, observers, animation loops, and graphics instances on unmount. Two known exceptions remain: `Projects.jsx` adds a `load` listener to each project card image (`.tilt-media img`) that its cleanup does not remove, and the `Counter` count-up in `About.jsx` starts a `requestAnimationFrame` loop that its cleanup does not cancel. Reduced-motion behavior is handled in the renderer, scroll helper, and CSS.
 
 `spaceStates.js` holds one galaxy pose for each page section. In a pose, `x` and `y` are offsets in half-viewports, `z` is depth, `s` is scale, `tilt` and `roll` are angles in radians, and `dim` is brightness. The renderer blends between poses as sections cross the middle of the viewport. It ignores resizes that report a zero-sized canvas, which DevTools and orientation changes can produce briefly.
 
@@ -42,7 +42,7 @@ Other Canvas interactions and lifecycle helpers live in `src/lib/`. Components c
 - GitHub Pages uses `/portfolio/` and generates a static entry page for each project.
 - Portable output inlines JavaScript and CSS and uses relative media paths.
 
-`eslint.config.js` lints JavaScript, JSX, and CSS. A local rule rejects every comment, including GLSL comments inside the shader strings, which is why this document carries explanations that would otherwise sit beside the code. `tests/markup.test.mjs` applies the same rule to `index.html`.
+`eslint.config.js` lints JavaScript, JSX, and CSS. A local rule rejects every comment, including GLSL comments inside the shader strings, which is why this document carries explanations that would otherwise sit beside the code. Lint does not read HTML. `tests/markup.test.mjs` fails if `index.html` contains an HTML comment (`<!--`), but nothing checks for `//` or `/* */` comments inside an inline `<script>` or `<style>` there.
 
 `tests/build.test.mjs` uses Node.js's built-in test runner to validate content, local screenshots, root build assets, and portable packaging. Browser interaction and rendering checks are documented separately in [QA.md](QA.md).
 

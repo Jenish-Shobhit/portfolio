@@ -123,7 +123,7 @@ The application includes no analytics, accounts, or backend. Google Fonts suppli
 
 ## Contributing and support
 
-Bug reports and suggestions are welcome through the [issue forms](https://github.com/Jenish-Shobhit/portfolio/issues/new/choose). Pull requests are limited to the maintainer: `main` is protected, and every change lands through a pull request that passes the verification workflow. [CONTRIBUTING.md](CONTRIBUTING.md) describes the workflow and the code rules, including the ban on comments. Follow the [Code of Conduct](CODE_OF_CONDUCT.md). For questions, see [Support](.github/SUPPORT.md). Report vulnerabilities privately using [SECURITY.md](SECURITY.md).
+Bug reports and suggestions are welcome through the [issue forms](https://github.com/Jenish-Shobhit/portfolio/issues/new/choose). Only repository collaborators can open pull requests, and the maintainer is currently the only collaborator. `main` is protected, and every change lands through a pull request that passes the verification workflow. [CONTRIBUTING.md](CONTRIBUTING.md) describes the workflow and the code rules, including the ban on comments. Follow the [Code of Conduct](CODE_OF_CONDUCT.md). For questions, see [Support](.github/SUPPORT.md). Report vulnerabilities privately using [SECURITY.md](SECURITY.md).
 
 ## License
 
