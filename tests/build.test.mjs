@@ -31,6 +31,18 @@ test('production assets are complete and independent of the original host', asyn
   assert.doesNotMatch(output, /my-wispr-hire\.emergent\.host|assets\.emergent\.sh|ap\.emergent\.sh|__VITE_PRELOAD__/);
 });
 
+test('the source and the build output do not name Wispr Flow or Emergent, the tools of the old build story', async () => {
+  const sources = (await readdir('src', { recursive: true })).filter(file => /\.(css|jsx?)$/.test(file)).map(file => `src/${file}`);
+  const assets = (await readdir('dist/assets')).filter(file => /\.(css|js)$/.test(file)).map(file => `dist/assets/${file}`);
+  const files = [...sources, 'dist/index.html', ...assets, 'portable/index.html'];
+  assert.ok(sources.length > 20 && assets.length > 1);
+  for (const file of files) {
+    const text = await readFile(file, 'utf8');
+    assert.doesNotMatch(text, /wispr/i, file);
+    assert.doesNotMatch(text, /\b(?:Emergent|EMERGENT)\b/, file);
+  }
+});
+
 test('portable preview contains executable inline code and local project media', async () => {
   const html = await readFile('portable/index.html', 'utf8');
   assert.match(html, /<script type="module">/);

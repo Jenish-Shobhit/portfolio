@@ -4,7 +4,7 @@ export const SPACE = {
   about: { x: -1.3, y: 0.9, z: -650, s: 1.1, tilt: 1.12, roll: 0.42, dim: 0.34 },
   method: { x: -1.1, y: -0.9, z: -1200, s: 0.95, tilt: 1.38, roll: 0.1, dim: 0.18 },
   words: { x: 0.78, y: 0.05, z: -520, s: 0.95, tilt: 0.92, roll: -0.62, dim: 0.38 },
-  video: { x: 0.95, y: -0.78, z: -820, s: 1.1, tilt: 1.22, roll: 0.5, dim: 0.32 },
+  process: { x: 0.95, y: -0.78, z: -820, s: 1.1, tilt: 1.22, roll: 0.5, dim: 0.32 },
   deep: { x: 0.0, y: -1.16, z: -160, s: 1.25, tilt: 1.24, roll: -0.08, dim: 1.0 },
   case: { x: 0.7, y: 0.25, z: -520, s: 1.0, tilt: 1.12, roll: -0.42, dim: 0.55 },
   caseBody: { x: -1.15, y: -0.6, z: -800, s: 1.1, tilt: 1.3, roll: 0.36, dim: 0.26 },
