@@ -2,7 +2,7 @@
 
 **Pull requests go one at a time. Each one merges as soon as both reviewer agents approve its head commit and the `build` check is green: not before, and without waiting for the owner to ask. The next change starts only after that merge is deployed and checked.**
 
-The owner set this rule on 10 December 2026. [process.md](process.md) has the whole sequence from brief to live site and records what led to the rule.
+The owner set this rule on 10 December 2026. Asked whether "approval" meant the two reviewers' approval or the owner's own on each pull request, the owner chose the reviewers'. [process.md](process.md) has the whole sequence from brief to live site and records what led to the rule.
 
 `main` is protected, only repository collaborators can open pull requests, and the owner is currently the only collaborator, so GitHub's required approvals cannot provide review. Instead, two Claude Code reviewer agents with different lenses review every pull request before it merges, and the result is posted on the pull request as a comment. The checklists are drawn from published work by Addy Osmani (web performance and reviewing AI-written code) and Lauren Tan (the Rules of React and React Compiler documentation), adapted to this repository. [Sources](#sources) lists what was taken from where.
 
