@@ -11,6 +11,7 @@ function Counter({ to, label, idx }) {
   const ref = useRef(null);
   const [n, setN] = useState(0);
   useEffect(() => {
+    let raf = 0;
     const io = new IntersectionObserver(([en]) => {
       if (!en.isIntersecting) return;
       io.disconnect();
@@ -18,12 +19,15 @@ function Counter({ to, label, idx }) {
       const run = (now) => {
         const k = Math.min((now - t0) / 1400, 1);
         setN(Math.round(to * (1 - Math.pow(1 - k, 4))));
-        if (k < 1) requestAnimationFrame(run);
+        if (k < 1) raf = requestAnimationFrame(run);
       };
-      requestAnimationFrame(run);
+      raf = requestAnimationFrame(run);
     });
     io.observe(ref.current);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
   }, [to]);
   return (
     <div ref={ref} className="stat" data-testid={`about-stat-${idx}`}>

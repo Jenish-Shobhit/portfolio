@@ -17,6 +17,7 @@ export default function Universe() {
   useEffect(() => {
     let api = null;
     let cancelled = false;
+    let retry = 0;
     (async () => {
       await document.fonts?.load('700 120px "Space Grotesk"').catch(() => null);
       try {
@@ -25,10 +26,11 @@ export default function Universe() {
         api = createUniverse(ref.current, {
           getMode: () => modeRef.current,
           onReady: (i) => universeBus.ready(i),
-          onLost: () => setTimeout(() => setGen((g) => g + 1), 300),
+          onLost: () => {
+            retry = setTimeout(() => setGen((g) => g + 1), 300);
+          },
         });
         universeBus.attach(api);
-        window.__universe = api;
       } catch (e) {
         if (cancelled) return;
         console.warn("Portfolio animation unavailable; displaying the accessible fallback.", String(e?.stack || e));
@@ -38,6 +40,7 @@ export default function Universe() {
     })();
     return () => {
       cancelled = true;
+      clearTimeout(retry);
       universeBus.detach();
       api?.dispose();
     };
