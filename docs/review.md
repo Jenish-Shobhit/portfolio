@@ -1,6 +1,8 @@
 # Pull request review
 
-**No pull request merges until both reviewer agents approve its head commit, the `build` check is green, and the owner asks for the merge.**
+**Pull requests go one at a time. Each one merges as soon as both reviewer agents approve its head commit and the `build` check is green: not before, and without waiting for the owner to ask. The next change starts only after that merge is deployed and checked.**
+
+The owner set this rule on 10 December 2026. [process.md](process.md) has the whole sequence from brief to live site and records what led to the rule.
 
 `main` is protected, only repository collaborators can open pull requests, and the owner is currently the only collaborator, so GitHub's required approvals cannot provide review. Instead, two Claude Code reviewer agents with different lenses review every pull request before it merges, and the result is posted on the pull request as a comment. The checklists are drawn from published work by Addy Osmani (web performance and reviewing AI-written code) and Lauren Tan (the Rules of React and React Compiler documentation), adapted to this repository. [Sources](#sources) lists what was taken from where.
 
@@ -13,16 +15,23 @@ Both agents are read-only. They read the code, run `npm run verify` and other lo
 
 ## Steps
 
-1. **Open the pull request.** Branch from `main` as described in [CONTRIBUTING.md](../CONTRIBUTING.md) and fill in the pull request template.
+1. **Open the pull request.** Do this only when no other pull request from this process is open and the previous one has passed step 9. Before the work starts, ask the owner about anything only the owner can decide: the owner's own words and project claims, a new dependency, analytics, a network call, or a repository setting. Branch from the current `main` as described in [CONTRIBUTING.md](../CONTRIBUTING.md) and fill in the pull request template.
 2. **Wait for CI.** The `build` check must pass before review starts. Fix failures first; a reviewer would only report them.
 3. **Run reviewer one, `web-quality-reviewer`,** on the pull request.
 4. **Run reviewer two, `react-correctness-reviewer`,** after the first has finished. Start it fresh with only the pull request number, and do not show it the first report, so its judgment stays independent. Running them one after the other also stops two `npm run verify` runs from overwriting each other's `dist/`.
 5. **Fix blocking and should-fix findings in new commits** on the same branch. Do not force-push; the history is squashed at merge. Nits are optional; say in the review record which ones were taken.
 6. **Re-run each reviewer whose findings were fixed,** on the new head commit. If a fix changes code the other reviewer covers, re-run that one too. An approval belongs to a head commit, so any later commit needs a re-run by the reviewers whose lens it touches.
 7. **Post the review record** as a pull request comment, using the [template](#review-record) below.
-8. **Squash-merge only when the owner asks.** A Claude Code session stops after posting the review record.
+8. **Squash-merge straight away.** Once both reviewers approve the head commit, the `build` check is green on it, and the review record is posted, merge. Write the squash message by hand so that it describes the change as merged. Do not wait to be asked.
+9. **Check the deploy.** Wait for the `Verify portfolio` and `Deploy portfolio to GitHub Pages` runs on `main` to pass. Check on the live site whatever the change made visible, and post the result on the pull request as a comment headed "Post-deploy check", saying what was loaded and what was not checked. Only then start the next change, on a branch from the updated `main`.
 
 If a finding looks wrong, answer it in the review record with evidence, then re-run that reviewer with the answer as context. Do not merge over an open blocking or should-fix finding.
+
+If a question only the owner can answer comes up during the work or the review, ask it then. The pull request does not merge until the answer is recorded on it.
+
+If the reviewers cannot be brought to approve, or a run on `main` fails after the merge, stop and report to the owner. Do not start another change in the meantime.
+
+Dependabot's pull requests are outside this process. Take one up only when the owner asks, and then one at a time.
 
 Documentation-only pull requests go through the same steps. Most checklist items will be marked not applicable, which keeps those reviews short.
 
@@ -125,7 +134,8 @@ Paste the final report here.
 
 ## Limits
 
-- Both agents run on the same model. Osmani's article on agentic review notes that reviewers from one model family tend to share blind spots and that differently built reviewers catch different bugs [A3]. Separate lenses reduce the overlap without removing it, so the owner still reads the diff.
+- Both agents run on the same model. Osmani's article on agentic review notes that reviewers from one model family tend to share blind spots and that differently built reviewers catch different bugs [A3]. Separate lenses reduce the overlap without removing it.
+- No person has to read the diff before it merges. The same article says that a human owns the merge [A3]. This process followed that until 10 December 2026. Since then, at the owner's instruction, the Claude Code session that ran the reviewers merges on their two approvals. The owner can read the diff, the review record, and the post-deploy check at any time, and undoing a merged change takes another pull request.
 - The React Compiler lint rules run only during review, not in CI. The repository does not use the compiler itself; the rules are a check on the Rules of React.
 - Neither agent measures Core Web Vitals in a browser. They report risks from the code and leave measurement to the owner.
 
