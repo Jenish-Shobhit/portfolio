@@ -10,7 +10,7 @@ export const LINKS = [
   ["about", "about", "About"],
   ["ai", "method", "AI"],
   ["words", "words", "Words"],
-  ["voice", "voice", "Voice"],
+  ["process", "process", "Process"],
   ["contact", "contact", "Contact"],
 ];
 

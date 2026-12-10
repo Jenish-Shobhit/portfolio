@@ -4,8 +4,8 @@ import About from "../components/About";
 import Footer from "../components/Footer";
 import MissionControl from "../components/MissionControl";
 import ParticleHero from "../components/ParticleHero";
+import Process from "../components/Process";
 import Projects from "../components/Projects";
-import VoiceBuild from "../components/VoiceBuild";
 import Words from "../components/Words";
 import { scrollToId } from "../lib/smoothScroll";
 
@@ -25,7 +25,7 @@ export default function Home() {
         <About />
         <MissionControl />
         <Words />
-        <VoiceBuild />
+        <Process />
       </main>
       <Footer />
     </>

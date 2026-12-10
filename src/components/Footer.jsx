@@ -33,7 +33,7 @@ export default function Footer() {
         </div>
         <div className="mt-28 pt-8 border-t border-border flex flex-col md:flex-row md:justify-between gap-3 mono text-[10px] tracking-[0.2em] text-muted-foreground deep-space-line" data-testid="footer-meta-line">
           <span>© 2026 JENISH SHOBHIT · HYDERABAD, INDIA</span>
-          <span>BUILT BY VOICE · EMERGENT + WISPR FLOW<span className="hidden sm:inline"> · THREE.JS</span></span>
+          <span>SHIPPED BY PR · REVIEWED BY TWO AGENTS<span className="hidden sm:inline"> · THREE.JS</span></span>
         </div>
         <DeepSpace />
       </div>
