@@ -39,7 +39,7 @@ Other Canvas interactions and lifecycle helpers live in `src/lib/`. The rule is 
 `vite.config.js` defines three build variants:
 
 - Root hosting uses normal browser routes and `/` asset paths.
-- GitHub Pages uses `/portfolio/` and generates a static entry page for each project.
+- GitHub Pages uses `/portfolio/`, generates a static entry page for each project, and copies the entry page to `404.html` so unknown paths load the site instead of GitHub's error page.
 - Portable output inlines JavaScript and CSS and uses relative media paths.
 
 `eslint.config.js` lints JavaScript, JSX, and CSS. A local rule rejects every comment, including GLSL comments inside the shader strings, which is why this document carries explanations that would otherwise sit beside the code. Lint does not read HTML. `tests/markup.test.mjs` fails if `index.html` contains an HTML comment (`<!--`), but nothing checks for `//` or `/* */` comments inside an inline `<script>` or `<style>` there.
