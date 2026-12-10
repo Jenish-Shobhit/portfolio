@@ -3,14 +3,27 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Jenish Shobhit's interactive developer portfolio, recovered and maintained independently.",
+  "description": "Jenish Shobhit's interactive engineering portfolio featuring native applications, developer tools, and AI systems.",
+  "author": "Jenish Shobhit",
+  "license": "MIT",
+  "homepage": "https://jenish-shobhit.github.io/portfolio/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jenish-Shobhit/portfolio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Jenish-Shobhit/portfolio/issues"
+  },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "build:pages": "vite build --mode pages",
     "build:portable": "vite build --mode portable",
+    "preview": "vite preview --host 127.0.0.1",
+    "preview:pages": "vite preview --mode pages --host 127.0.0.1",
+    "lint": "eslint --max-warnings 0",
     "test": "node --test tests/*.test.mjs",
-    "preview": "vite preview --host 127.0.0.1"
+    "verify": "npm run lint && npm run build && npm run build:portable && npm test && npm run build:pages"
   },
   "dependencies": {
     "lenis": "1.3.11",
@@ -21,11 +34,16 @@
     "three": "0.170.0"
   },
   "devDependencies": {
+    "@eslint/css": "2.0.1",
+    "@eslint/js": "10.0.1",
     "@vitejs/plugin-react": "4.7.0",
     "autoprefixer": "10.4.21",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
     "postcss": "8.5.6",
     "tailwindcss": "3.4.17",
     "vite": "6.4.1"
   },
-  "engines": { "node": ">=22.12.0" }
+  "engines": { "node": ">=22.13.0" }
 }

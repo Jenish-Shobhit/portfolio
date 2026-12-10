@@ -94,7 +94,6 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* agent cursor */
 html.agent-cursor,
 html.agent-cursor * {
   cursor: none !important;
@@ -170,12 +169,10 @@ html.cursor-in .agent-cursor-layer { opacity: 1; }
   }
 }
 
-/* ---------- lenis ---------- */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 
-/* ---------- type ---------- */
 .container-x { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 1.5rem; }
 @media (min-width: 768px) { .container-x { padding-inline: 3rem; } }
 h1, h2, h3, .h-section, .h-display, .principle-text { text-wrap: balance; }
@@ -227,7 +224,6 @@ p, li { text-wrap: pretty; }
 }
 .split.is-in .split-word > span { transform: none; }
 
-/* ---------- hero ---------- */
 .hero-vignette { background: radial-gradient(ellipse 90% 80% at 50% 45%, transparent 55%, rgba(9, 9, 11, 0.45) 100%); }
 .hero-cta { opacity: 0; transition: opacity 1s 0.4s ease; }
 .hero-cta.is-placed { opacity: 1; }
@@ -236,7 +232,6 @@ p, li { text-wrap: pretty; }
 @keyframes nudge { 50% { transform: translateY(4px); } }
 
 
-/* ---------- buttons ---------- */
 .magnetic { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
 .btn-pill {
   display: inline-flex;
@@ -278,7 +273,6 @@ p, li { text-wrap: pretty; }
 }
 a.chip:hover { border-color: #38bdf8; transform: translateY(-2px); }
 
-/* ---------- project cards ---------- */
 .tilt-wrap { perspective: 1200px; }
 .tilt-card {
   --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%;
@@ -314,7 +308,6 @@ a.chip:hover { border-color: #38bdf8; transform: translateY(-2px); }
 .group:hover .card-arrow { background: var(--accent); color: #09090b; transform: rotate(45deg); }
 .skew-card { transform: skewX(var(--skew, 0deg)); }
 
-/* ---------- about ---------- */
 .stat { border-top: 1px solid hsl(var(--border)); padding-top: 1.5rem; }
 .timeline { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; padding-top: 2.5rem; }
 .timeline::before {
@@ -352,13 +345,11 @@ a.chip:hover { border-color: #38bdf8; transform: translateY(-2px); }
 .marquee-dot { width: 8px; height: 8px; border-radius: 999px; background: #38bdf8; }
 @keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
 
-/* ---------- words ---------- */
 .principle { display: grid; grid-template-columns: 3.5rem 1fr; align-items: baseline; gap: 1rem; }
 .principle-idx { font-size: 11px; letter-spacing: 0.3em; color: #38bdf8; }
 .principle-text { font-size: clamp(2.2rem, 6vw, 5.6rem); font-weight: 600; line-height: 1; letter-spacing: -0.045em; }
 .sw { display: inline-block; margin-right: 0.22em; will-change: opacity, transform, filter; }
 
-/* ---------- video deck ---------- */
 .deck { position: relative; height: 470px; --dx: 46px; --dy: -18px; perspective: 1400px; transform-style: preserve-3d; }
 .deck-card {
   position: absolute; inset: 0 auto auto 0; width: min(100%, 640px); min-height: 390px;
@@ -372,14 +363,12 @@ a.chip:hover { border-color: #38bdf8; transform: translateY(-2px); }
 .seg { height: 3px; border-radius: 3px; background: hsl(var(--border)); overflow: hidden; }
 .seg span { display: block; height: 100%; background: #38bdf8; transform-origin: left; }
 
-/* ---------- footer ---------- */
 .footer-glow {
   position: absolute; left: 50%; bottom: -40%; width: 1100px; height: 700px; transform: translateX(-50%);
   background: radial-gradient(closest-side, rgba(56, 189, 248, 0.16), transparent);
   filter: blur(40px); pointer-events: none;
 }
 
-/* ---------- pages ---------- */
 .page-enter { animation: pageIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes pageIn { from { opacity: 0; transform: translateY(18px); } }
 .case-title {
@@ -450,7 +439,6 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; }
 }
 .hero-fade { will-change: opacity, transform; }
 
-/* ---------- nav ---------- */
 .site-nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 50;
   padding-top: env(safe-area-inset-top);
@@ -482,7 +470,6 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; }
 }
 .hairline { height: 1px; background: hsl(var(--border)); }
 
-/* ---------- mission control ---------- */
 .orbit-frame {
   position: relative; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden;
   border: 1px solid hsl(var(--border));
@@ -510,7 +497,6 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; }
 .yt-frame iframe { width: 100%; height: 100%; border: 0; }
 .yt-close { position: absolute; top: 1.25rem; right: 1.25rem; width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; border: 1px solid hsl(var(--border)); }
 
-/* ---------- pinned gallery ---------- */
 .pin-track { padding-left: max(3rem, calc((100vw - 1240px) / 2 + 3rem)); padding-right: 6rem; }
 .pin-foot {
   position: absolute; bottom: 2.5rem; left: 0; right: 0;
@@ -520,7 +506,6 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; }
 .deep-space-line { text-shadow: 0 0 18px rgba(9, 9, 11, 0.9), 0 0 4px rgba(9, 9, 11, 0.9); }
 @media (max-width: 767px) { .orbit-frame { aspect-ratio: 1 / 1; } }
 
-/* ---------- boot ---------- */
 .boot { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 14px; transition: opacity 0.6s ease; }
 .boot.is-done { opacity: 0; pointer-events: none; }
 .boot-wave { display: flex; align-items: center; gap: 4px; height: 22px; }
@@ -535,7 +520,6 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; }
   .deck-card, .tilt-card, .magnetic { transition: none; }
 }
 
-/* ---------- focus & press ---------- */
 :focus-visible { outline: 2px solid #38bdf8; outline-offset: 4px; border-radius: 8px; }
 .btn-pill:active, .icon-btn:active, .card-arrow:active { transform: scale(0.96); }
 .nav-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, rgba(56, 189, 248, 0), #38bdf8); transform-origin: left; transform: scaleX(0); opacity: 0; transition: opacity 0.4s ease; }

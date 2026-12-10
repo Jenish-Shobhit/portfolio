@@ -37,3 +37,27 @@ Checked on 2026-11-13.
 Initial verification used the portable preview while localhost ports were restricted. Once normal network access became available, HTTP serving and development-server navigation were also verified. The production build uses normal URL routes and must be served with an SPA fallback. External project links, Google Fonts availability, and YouTube playback depend on their respective services. Not every case study was manually exercised; automated checks cover every case-study record and screenshot.
 
 Domain purchase and AWS provisioning have not been performed.
+
+## Repository documentation verification — 2026-11-15
+
+- Root, portable, and GitHub Pages builds pass; all three existing automated tests pass.
+- All eight generated GitHub Pages case-study entry pages match the main entry HTML, and its local asset references resolve.
+- Forty relative documentation and image links resolve locally.
+- All six GitHub YAML files parse; issue forms have the required top-level fields and unique field IDs.
+- Package and lockfile metadata match, and `npm ci --dry-run --offline --ignore-scripts` passes.
+- The MIT license matches the maintainer's Paneflo repository. Contributor policies, issue forms, support guidance, and technical documentation are adapted to this portfolio.
+
+This update changes repository documentation, metadata, and maintenance configuration. Browser checks above remain the historical record from 2026-11-13. Builds still report the existing Browserslist data-age notice and the portable bundle-size warning.
+
+## Repository tooling verification — 2026-12-09
+
+- `npm run verify` passes on Node.js 22.14: lint, the root, portable, and GitHub Pages builds, and all four automated tests.
+- On 2026-12-09 the verification workflow ran `npm ci` under Node.js 24.22.3 with npm 11.19.1. It failed because the lockfile lacked the optional dependencies `fsevents` and `@pkgjs/parseargs` ([run 48373266483](https://github.com/Jenish-Shobhit/portfolio/actions/runs/48373266483)), and passed, along with every later step, once they were added ([run 48373773144](https://github.com/Jenish-Shobhit/portfolio/actions/runs/48373773144)). npm 10 accepted the lockfile without them; npm 11, which ships with Node.js 24, rejects it.
+- The workflows select Node.js 24 through `.nvmrc`, so the exact Node.js and npm releases follow GitHub's runner image, and the `actions/setup-node` step of each run logs them. On 2026-12-10 the verification workflow ran Node.js 24.23.0 with npm 11.21.3, and every step passed ([run 48546916173](https://github.com/Jenish-Shobhit/portfolio/actions/runs/48546916173)).
+- Probe snippets with a comment in JavaScript, JSX, CSS, and a GLSL shader string each fail lint, and an inline `eslint-disable` directive does not suppress the failure. On 2026-12-10, lint covered 40 files, counted with `npx eslint --format json .`; the count changes as files are added or removed.
+- The four shader strings are identical to the previous ones apart from the removed comment lines.
+- The Claude Code hook passes clean files, skips ignored output and files outside the repository, and blocks a file that contains a comment.
+- Google Chrome on macOS, with the GitHub Pages build served by `npm run preview:pages`: the particle name on the homepage and the galaxy on `/portfolio/work/paneflo/` render, and the console is empty after a reload.
+- `npm run preview` serves a Pages build as a blank page, because requests under `/portfolio/assets/` receive the HTML fallback. `npm run preview:pages` replaces it for that build.
+
+Not checked locally: Node.js 24, which the workflows now use; mobile viewports; and the deployment workflow, which runs only on `main`.

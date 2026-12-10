@@ -7,3 +7,5 @@ portable/
 .DS_Store
 *.log
 .local/
+docs/private/
+.claude/settings.local.json

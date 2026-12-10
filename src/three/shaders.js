@@ -1,4 +1,6 @@
-export const starVert = /* glsl */ `
+const glsl = String.raw;
+
+export const starVert = glsl`
 uniform float uTime;
 uniform float uMorph;
 uniform float uScatter;
@@ -39,7 +41,6 @@ void main() {
   vec3 text = position;
   text.y += uScrollY;
 
-  // voice waveform
   float band = floor(aRand.y * 5.0);
   float wx = (aRand.x - 0.5) * uView.x * 1.15;
   float env = exp(-pow(wx / (uView.x * 0.33), 2.0));
@@ -56,7 +57,6 @@ void main() {
   pos.z += speak * (phone ? 2.5 : 7.0) * e;
   pos += flow(text * 1.7, uTime * 0.6) * (phone ? 0.06 : 0.35) * e;
 
-  // galaxy with keplerian differential rotation
   vec3 g = aGalaxy.xyz;
   float gr = length(g.xz);
   float ang = (uTime + 120.0) * 0.07 / (sqrt(gr) + 0.12) + uGalRot.z;
@@ -75,7 +75,6 @@ void main() {
   vec4 mv = modelViewMatrix * vec4(pos, 1.0);
   vec4 clip = projectionMatrix * mv;
 
-  // screen-space cursor lens, swirl and wake
   vec2 hv = uView * 0.5;
   vec2 scr = clip.xy / clip.w * hv;
   vec2 d = scr - uMouse;
@@ -85,7 +84,6 @@ void main() {
   vec2 dir = d / (L + 0.001);
   vec2 off = dir * f * f * 70.0 + vec2(-dir.y, dir.x) * f * 26.0 - uVel * f * 0.35;
 
-  // click shockwave
   float age = uClick.z;
   vec2 dc2 = scr - uClick.xy;
   float dc = length(dc2);
@@ -116,7 +114,7 @@ void main() {
 }
 `;
 
-export const starFrag = /* glsl */ `
+export const starFrag = glsl`
 varying vec3 vColor;
 varying float vAlpha;
 void main() {
@@ -127,7 +125,7 @@ void main() {
 }
 `;
 
-export const dustVert = /* glsl */ `
+export const dustVert = glsl`
 uniform float uTime;
 uniform float uPR;
 uniform float uTravel;
@@ -151,7 +149,7 @@ void main() {
 }
 `;
 
-export const dustFrag = /* glsl */ `
+export const dustFrag = glsl`
 varying float vA;
 void main() {
   float d = length(gl_PointCoord - 0.5);

@@ -1,0 +1,67 @@
+name: Bug report
+description: Report a problem with the portfolio website or its build.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report security concerns privately using [SECURITY.md](https://github.com/Jenish-Shobhit/portfolio/blob/main/SECURITY.md). Remove private data from screenshots and logs.
+  - type: input
+    id: page
+    attributes:
+      label: Page URL or commit
+      description: Include the page URL, or the commit if running locally.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and operating system
+      placeholder: Chrome version, macOS or Windows version, device
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Navigation or case studies
+        - Animation or graphics
+        - Mobile layout
+        - Keyboard access or accessibility
+        - Video or external links
+        - Local build or deployment
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include screenshots or relevant console output if useful.
+    validations:
+      required: true
+  - type: textarea
+    id: build
+    attributes:
+      label: Local build details
+      description: For build problems, include Node.js and npm versions, the command, and its error output.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues for this problem.
+          required: true
