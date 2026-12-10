@@ -309,12 +309,12 @@ export const BUILD_STEPS = [
   {
     title: "Guardrails",
     said: "“Protect the main branch … and ban code comments.”",
-    points: ["Pull requests only into main", "Lint, builds, and tests must pass", "Lint fails on any code comment"],
+    points: ["Pull requests only into main", "Lint, builds, and tests must pass", "Lint rejects JS and CSS comments"],
   },
   {
     title: "Two reviewers",
     said: "“I want you to set up a review process before merging the PR.”",
-    points: ["Web quality and React correctness", "Fixes in new commits, then a re-run", "A review record on every PR"],
+    points: ["Web quality and React correctness", "Fixes in new commits, then a re-run", "A review record posted on the PR"],
   },
   {
     title: "Ship",
