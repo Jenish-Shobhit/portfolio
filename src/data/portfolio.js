@@ -319,6 +319,6 @@ export const BUILD_STEPS = [
   {
     title: "Ship",
     said: "“Why are the PRs not merged?”",
-    points: ["Both reviewers approve, CI is green", "Merged on approval, one at a time", "A merge to main deploys the site"],
+    points: ["Both reviewers approve, CI is green", "Then merged, one at a time", "A merge to main deploys the site"],
   },
 ];
