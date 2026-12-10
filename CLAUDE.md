@@ -36,7 +36,7 @@ Jenish Shobhit's portfolio: a static React 18 site built with Vite and deployed 
 - `vite.config.js`: the root, Pages (`/portfolio/`), and portable build variants.
 - `.claude/agents/`: the two read-only pull request reviewers, `web-quality-reviewer` and `react-correctness-reviewer`.
 
-`docs/architecture.md`, `docs/building.md`, `docs/QA.md`, and `docs/review.md` have the detail.
+`docs/architecture.md`, `docs/building.md`, `docs/QA.md`, and `docs/review.md` have the detail. `docs/process.md` describes how a change goes from brief to live site.
 
 ## Things that have gone wrong before
 

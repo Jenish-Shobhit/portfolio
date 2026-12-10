@@ -22,7 +22,7 @@ Each project uses dark and light PNG screenshots in `public/assets/previews/`. T
 
 `src/components/` contains page sections and reusable interactions, including mobile navigation, screenshot comparisons, video dialogs, and the walkthrough deck. `src/lib/useDialogFocus.js` centralizes dialog focus behavior.
 
-The Mission Control visualization and D agent conversation are client-side illustrations. The process walkthrough presents authored content about how the site is built and shipped; it does not call an AI API.
+The Mission Control visualization and D agent conversation are client-side illustrations. The process walkthrough presents authored content about how the site is built and shipped, which [process.md](process.md) describes in full; it does not call an AI API.
 
 ## Graphics and styling
 
