@@ -26,10 +26,15 @@ export default function ParticleHero() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!listening) return;
+    const t = setTimeout(() => setListening(false), 1600);
+    return () => clearTimeout(t);
+  }, [listening]);
+
   const speak = () => {
     universeBus.speakAgain();
     setListening(true);
-    setTimeout(() => setListening(false), 1600);
   };
 
   const top = info?.textBottom ? info.textBottom + 40 : null;
