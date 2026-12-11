@@ -86,7 +86,7 @@ export default function Process() {
         <div className="lg:col-span-5">
           <p className="eyebrow">05 — HOW IT SHIPS</p>
           <SplitHeading text="How this portfolio ships." className="h-section mt-6" testid="process-heading" />
-          <p className="mt-6 mono text-[10px] md:text-[11px] tracking-[0.18em] md:tracking-[0.3em] text-muted-foreground whitespace-nowrap" data-testid="process-tagline">I BRIEF · AGENTS BUILD · I APPROVE</p>
+          <p className="mt-6 mono text-[10px] md:text-[11px] tracking-[0.18em] md:tracking-[0.3em] text-muted-foreground whitespace-nowrap" data-testid="process-tagline">I BRIEF · AGENTS BUILD · TWO REVIEW</p>
           <Controls idx={idx} go={go} />
         </div>
         <div

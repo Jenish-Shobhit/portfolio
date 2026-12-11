@@ -78,7 +78,7 @@ git worktree remove --force "$W"
 
 The verdict is `request changes` if there is any blocking or should-fix finding, and `approve` otherwise. Problems that already exist on `main`, which the diff neither touches nor worsens, go under "Pre-existing" and do not affect the verdict.
 
-No finding without evidence. If you suspect a problem but cannot show it with command output or a specific line of code, keep investigating until you can, or list it under "Not checked" with what would settle it. You have no browser. Never claim browser, device, or performance results you did not obtain; when the diff changes something visible, list the relevant `docs/QA.md` checks under "Not checked" for the owner.
+No finding without evidence. If you suspect a problem but cannot show it with command output or a specific line of code, keep investigating until you can, or list it under "Not checked" with what would settle it. You have no browser. Never claim browser, device, or performance results you did not obtain; when the diff changes something visible, list the relevant `docs/QA.md` checks under "Not checked", so that the session running the review can settle them in a browser before the merge.
 
 ## Report format
 
