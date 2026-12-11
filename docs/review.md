@@ -15,7 +15,7 @@ Both agents are read-only. They read the code, run `npm run verify` and other lo
 
 ## Steps
 
-1. **Open the pull request.** Do this only when no other pull request from this process is open and the previous one has passed step 9 or has left the queue. Before the work starts, ask the owner about anything only the owner can decide: the owner's own words and project claims, a new dependency, analytics, a network call, or a repository setting. Branch from the current `main` as described in [CONTRIBUTING.md](../CONTRIBUTING.md) and fill in the pull request template.
+1. **Open the pull request.** Do this only when no other pull request is in review and the previous one has passed step 9 or has left the queue. A Dependabot pull request that is waiting its turn, or waiting for the owner to ask, does not count. Before the work starts, ask the owner about anything only the owner can decide: the owner's own words and project claims, a new dependency, analytics, a network call, or a repository setting. Branch from the current `main` as described in [CONTRIBUTING.md](../CONTRIBUTING.md) and fill in the pull request template.
 2. **Wait for CI.** The `build` check must pass before review starts. Fix failures first; a reviewer would only report them.
 3. **Run reviewer one, `web-quality-reviewer`,** on the pull request.
 4. **Run reviewer two, `react-correctness-reviewer`,** after the first has finished. Start it fresh with only the pull request number, and do not show it the first report, so its judgment stays independent. Running them one after the other also stops two `npm run verify` runs from overwriting each other's `dist/`.
@@ -31,7 +31,7 @@ If a question only the owner can answer comes up during the work or the review, 
 
 If the reviewers cannot be brought to approve, a run on `main` fails after the merge, or the post-deploy check finds a problem, stop and report to the owner. Do not start another change until the owner answers. If the owner closes the pull request unmerged, it leaves the queue, and the next change starts from `main`.
 
-Dependabot opens its own pull requests, so they can be open while another change is in the queue, but none merges out of turn. A patch, minor, or GitHub Actions update joins the queue as an ordinary item: it is taken up between other changes, Dependabot rebases it onto the current `main`, both reviewers review it, and it merges on approval. A major-version update waits until the owner asks for it, and then goes through the same steps. The owner chose this when the rule was written down.
+Dependabot opens its own pull requests, so they can be open while another change is in the queue, but none merges out of turn. A patch or minor update to an npm package, and any GitHub Actions update, joins the queue as an ordinary item: it is taken up between other changes, Dependabot rebases it onto the current `main`, both reviewers review it, and it merges on approval. A major-version update to an npm package waits until the owner asks for it, and then goes through the same steps. GitHub Actions updates are queued whatever their version: the workflows pin each action to a major version, so every update Dependabot proposes for them is a major one. The owner chose this when the rule was written down.
 
 Documentation-only pull requests go through the same steps. Most checklist items will be marked not applicable, which keeps those reviews short.
 

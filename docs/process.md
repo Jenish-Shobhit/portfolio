@@ -2,7 +2,7 @@
 
 The owner describes a change in plain language in Claude Code. Claude Code acts as the orchestrator: it plans the work, hands it to subagents one at a time, and checks what each one returns. Since pull request #2, each change made this way reaches `main` through a pull request that passes CI and two independent reviewer agents.
 
-The orchestrator works on one pull request at a time. It merges that pull request as soon as both reviewers approve, without waiting to be asked, and it starts the next change only after the merge is deployed and checked. The owner set this rule on 10 December 2026. Before it, several pull requests could be open at once, and each waited for the owner to ask for the merge; the [worked example](#worked-example-9-and-10-december-2026) records what led to the change.
+The orchestrator works on one pull request at a time. It merges that pull request as soon as the `build` check is green, both reviewers approve, the review record is posted, and no question for the owner is open, without waiting to be asked, and it starts the next change only after the merge is deployed and checked. The owner set this rule on 10 December 2026. Before it, several pull requests could be open at once, and each waited for the owner to ask for the merge; the [worked example](#worked-example-9-and-10-december-2026) records what led to the change.
 
 Where the site's original source came from is recorded in [recovery.md](recovery.md).
 
@@ -34,7 +34,7 @@ One change goes through every step below before the next one starts. Until step 
 
 If the reviewers cannot be brought to approve, a run on `main` fails after a merge, or the post-deploy check finds a problem, Claude Code stops the queue and reports to the owner. It does not start another change until the owner answers. A pull request the owner closes unmerged leaves the queue, and the next change starts from `main`.
 
-Dependabot opens its own pull requests, so they can be open while another change is in the queue, but none merges out of turn. A patch, minor, or GitHub Actions update joins the queue as an ordinary item: Claude Code takes it up between other changes, Dependabot rebases it onto the current `main`, both reviewers review it, and it merges on approval. A major-version update waits until the owner asks for it, and then goes through the same steps.
+Dependabot opens its own pull requests, so they can be open while another change is in the queue, but none merges out of turn. A patch or minor update to an npm package, and any GitHub Actions update, joins the queue as an ordinary item: Claude Code takes it up between other changes, Dependabot rebases it onto the current `main`, both reviewers review it, and it merges on approval. A major-version update to an npm package waits until the owner asks for it, and then goes through the same steps. GitHub Actions updates are queued whatever their version, because the workflows pin each action to a major version.
 
 [review.md](review.md) has the full review steps, the severity scale, and the review record template.
 
@@ -66,7 +66,7 @@ The quotes are the owner's messages in the Claude Code session, lightly correcte
 - Settles those questions before the work starts, or as soon as one comes up. A pull request with such a question open does not merge.
 - Chooses the model the subagents run on.
 - Decides what happens when the queue stops.
-- Asks for each major-version dependency update. Smaller Dependabot updates join the queue without being asked for.
+- Asks for each major-version update to an npm package. Dependabot's other updates join the queue without being asked for.
 
 The owner no longer asks for each merge. The diff, the review record, and the post-deploy check stay on the pull request for the owner to read at any time.
 
