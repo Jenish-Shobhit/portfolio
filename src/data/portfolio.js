@@ -304,7 +304,7 @@ export const BUILD_STEPS = [
   {
     title: "One orchestrator",
     said: "“You act as the orchestrator, and Opus subagents do the work.”",
-    points: ["Claude Code plans, briefs, checks", "Opus subagents work one at a time", "Only the orchestrator pushes"],
+    points: ["Claude Code plans, briefs, checks", "Subagents work one at a time", "Only the orchestrator pushes"],
   },
   {
     title: "Guardrails",

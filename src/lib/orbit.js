@@ -1,6 +1,6 @@
 export const AGENTS = [
   { id: "orchestrator", name: "Claude Code", role: "the orchestrator", ring: 0, phase: 0.6, color: "#f43f5e", out: "plan the change", back: "subagent briefed" },
-  { id: "subagents", name: "Subagents", role: "Opus, one at a time", ring: 1, phase: 2.2, color: "#fbbf24", out: "implement the fix", back: "ready for review" },
+  { id: "subagents", name: "Subagents", role: "one at a time", ring: 1, phase: 2.2, color: "#fbbf24", out: "implement the fix", back: "ready for review" },
   { id: "reviewers", name: "Reviewers", role: "two read-only agents", ring: 1, phase: 5.3, color: "#38bdf8", out: "review the pull request", back: "both approve" },
   { id: "ci", name: "CI", role: "lint, builds, tests", ring: 2, phase: 1.1, color: "#a3e635", out: "run the build check", back: "build check green" },
   { id: "github", name: "GitHub", role: "where it ships", ring: 2, phase: 4.2, color: "#e2e8f0", out: "squash and merge", back: "live on Pages" },
