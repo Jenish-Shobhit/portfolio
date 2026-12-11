@@ -298,27 +298,27 @@ export const YOUTUBE = {
 export const BUILD_STEPS = [
   {
     title: "The brief",
-    said: "“Make a portfolio for me. Clean, minimal, developer-intense.”",
-    points: ["Spoken into Wispr Flow", "Eight real projects from GitHub", "Show, don't tell"],
+    said: "“See my portfolio, find one mistake, and push a PR.”",
+    points: ["Plain words, typed into Claude Code", "A title bug found on the live site", "Fixed with tests, merged as PR #2"],
   },
   {
-    title: "The agent builds",
-    said: "“Make this a masterclass in JavaScript.”",
-    points: ["Emergent writes the code", "React, three.js, custom shaders", "Every change from a spoken prompt"],
+    title: "One orchestrator",
+    said: "“You act as the orchestrator, and Opus subagents do the work.”",
+    points: ["Claude Code plans, briefs, checks", "Subagents work one at a time", "Only the orchestrator pushes"],
   },
   {
-    title: "Critique, out loud",
-    said: "“My name has shifted to the left. The typography is not correct.”",
-    points: ["I review like a lead", "Name centered, type rebuilt", "Background calmed below the fold"],
+    title: "Guardrails",
+    said: "“Protect the main branch … and ban code comments.”",
+    points: ["Pull requests only into main", "Lint, builds, and tests must pass", "Lint rejects JS and CSS comments"],
   },
   {
-    title: "Verify everything",
-    said: "“Test the mobile, the cursor, the typography. Test even the congruency.”",
-    points: ["A test agent checks every change", "Phones, tablets, desktop", "An automated test pass every iteration"],
+    title: "Two reviewers",
+    said: "“I want you to set up a review process before merging the PR.”",
+    points: ["Web quality and React correctness", "Fixes in new commits, then a re-run", "A review record posted on the PR"],
   },
   {
     title: "Ship",
-    said: "“This will be our final. Then we'll republish it.”",
-    points: ["Published from the same conversation", "Iterate by voice, any time", "Nothing ships without my yes"],
+    said: "“Why are the PRs not merged?”",
+    points: ["Both reviewers approve, CI is green", "Then merged, one at a time", "A merge to main deploys the site"],
   },
 ];

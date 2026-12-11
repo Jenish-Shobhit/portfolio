@@ -18,7 +18,7 @@ function Card({ c, offset, onPick, i }) {
       style={style}
       className="deck-card"
       onClick={() => offset > 0 && onPick(i)}
-      data-testid={`voice-card-${i}`}
+      data-testid={`process-card-${i}`}
       {...(offset > 0 ? { "data-cursor": "bring up", "data-cursor-name": c.title.toLowerCase() } : {})}
     >
       <div className="flex items-center justify-between">
@@ -43,27 +43,27 @@ function Card({ c, offset, onPick, i }) {
 function Controls({ idx, go }) {
   return (
     <>
-      <div className="mt-12 font-display text-7xl font-bold tabular-nums tracking-[-0.04em]" data-testid="voice-counter">
+      <div className="mt-12 font-display text-7xl font-bold tabular-nums tracking-[-0.04em]" data-testid="process-counter">
         {pad(idx + 1)}
         <span className="text-muted-foreground/40 text-3xl ml-3">/ {pad(N)}</span>
       </div>
-      <div className="mt-6 flex gap-1.5" data-testid="voice-progress">
+      <div className="mt-6 flex gap-1.5" data-testid="process-progress">
         {BUILD_STEPS.map((c, i) => (
-          <button key={c.title} type="button" onClick={() => go(i)} data-testid={`voice-seg-${i}`} data-cursor="jump to" data-cursor-name={c.title.toLowerCase()} aria-label={`Step ${i + 1}: ${c.title}`} className="seg flex-1">
+          <button key={c.title} type="button" onClick={() => go(i)} data-testid={`process-seg-${i}`} data-cursor="jump to" data-cursor-name={c.title.toLowerCase()} aria-label={`Step ${i + 1}: ${c.title}`} className="seg flex-1">
             <span style={{ transform: `scaleX(${i <= idx ? 1 : 0})` }} />
           </button>
         ))}
       </div>
       <div className="mt-10 flex items-center gap-3">
-        <button type="button" onClick={() => go(idx - 1)} className="icon-btn" data-testid="voice-prev" data-cursor="go to" data-cursor-name="previous step" aria-label="Previous step"><ChevronLeft size={18} /></button>
-        <button type="button" onClick={() => go(idx + 1)} className="icon-btn" data-testid="voice-next" data-cursor="go to" data-cursor-name="next step" aria-label="Next step"><ChevronRight size={18} /></button>
+        <button type="button" onClick={() => go(idx - 1)} className="icon-btn" data-testid="process-prev" data-cursor="go to" data-cursor-name="previous step" aria-label="Previous step"><ChevronLeft size={18} /></button>
+        <button type="button" onClick={() => go(idx + 1)} className="icon-btn" data-testid="process-next" data-cursor="go to" data-cursor-name="next step" aria-label="Next step"><ChevronRight size={18} /></button>
         <span className="ml-3 mono text-[10px] tracking-[0.3em] text-muted-foreground hidden md:inline">← → KEYS</span>
       </div>
     </>
   );
 }
 
-export default function VoiceBuild() {
+export default function Process() {
   const [idx, setIdx] = useState(0);
   const sectionRef = useRef(null);
   const swipe = useRef(0);
@@ -81,17 +81,17 @@ export default function VoiceBuild() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="voice" data-space="video" data-agent-label="listening · built by voice" className="relative py-40 md:py-60 overflow-hidden" data-testid="voice-section">
+    <section ref={sectionRef} id="process" data-space="process" data-agent-label="shipping · by pull request" className="relative py-40 md:py-60 overflow-hidden" data-testid="process-section">
       <div className="container-x grid lg:grid-cols-12 gap-16 lg:gap-20 items-center">
         <div className="lg:col-span-5">
-          <p className="eyebrow">05 — BUILT BY VOICE</p>
-          <SplitHeading text="How I built this portfolio." className="h-section mt-6" testid="voice-heading" />
-          <p className="mt-6 mono text-[10px] md:text-[11px] tracking-[0.18em] md:tracking-[0.3em] text-muted-foreground whitespace-nowrap" data-testid="voice-tagline">I SPOKE · AGENTS BUILT · I APPROVED</p>
+          <p className="eyebrow">05 — HOW IT SHIPS</p>
+          <SplitHeading text="How this portfolio ships." className="h-section mt-6" testid="process-heading" />
+          <p className="mt-6 mono text-[10px] md:text-[11px] tracking-[0.18em] md:tracking-[0.3em] text-muted-foreground whitespace-nowrap" data-testid="process-tagline">I BRIEF · AGENTS BUILD · TWO REVIEW</p>
           <Controls idx={idx} go={go} />
         </div>
         <div
           className="lg:col-span-7 deck"
-          data-testid="voice-deck"
+          data-testid="process-deck"
           onTouchStart={(e) => (swipe.current = e.touches[0].clientX)}
           onTouchEnd={(e) => {
             const dx = e.changedTouches[0].clientX - swipe.current;

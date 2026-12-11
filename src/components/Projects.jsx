@@ -105,6 +105,7 @@ function Pinned() {
       io.disconnect();
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", measure);
+      imgs.forEach((im) => im.removeEventListener("load", measure));
     };
   }, []);
 

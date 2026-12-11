@@ -16,7 +16,7 @@ Include the affected URL or commit, browser and operating system, reproduction s
 - Profile information, project content, and screenshots are public files committed to this repository.
 - Google Fonts requests load typography from Google's font services.
 - YouTube thumbnail requests are made as images become visible. Video frames use `www.youtube-nocookie.com` and are created when a visitor opens a video.
-- The agent visualizations and chat sequence run locally as demonstrations. They do not connect to model providers or messaging services, and the voice walkthrough does not record microphone input.
+- The agent visualizations and chat sequence run locally as demonstrations. They do not connect to model providers or messaging services.
 - Contact and project links open external services. Those services and the hosting provider have their own privacy practices.
 - The application includes no analytics or telemetry scripts.
 

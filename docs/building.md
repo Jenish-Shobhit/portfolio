@@ -42,7 +42,7 @@ npm run build:pages
 npm run preview:pages
 ```
 
-Open the printed preview URL, which ends in `/portfolio/`. Plain `npm run preview` serves the same files from `/`, where the Pages build's asset paths do not resolve and the page stays blank. This build generates `work/<project-id>/index.html` for all eight case studies so GitHub Pages can serve direct links and refreshes without a custom server fallback.
+Open the printed preview URL, which ends in `/portfolio/`. Plain `npm run preview` serves the same files from `/`, where the Pages build's asset paths do not resolve and the page stays blank. This build generates `work/<project-id>/index.html` for all eight case studies so GitHub Pages can serve direct links and refreshes without a custom server fallback. It also writes `404.html`, a copy of the entry page, which GitHub Pages serves with a 404 status for every other path under `/portfolio/`. The application then routes that path itself: an unknown project id returns to the homepage, and any other path renders the homepage.
 
 The [Pages workflow](../.github/workflows/pages.yml) deploys pushes to `main` and can be triggered manually. In the repository's **Settings → Pages**, use **GitHub Actions** as the build and deployment source. Deployment uses GitHub's Pages environment and workflow token; no application secrets are needed.
 

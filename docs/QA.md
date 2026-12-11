@@ -35,6 +35,6 @@ Use this checklist for changes that affect the website. Record the checks actual
 
 - Serve the root build with `npm run preview`; check the homepage and a direct case-study URL.
 - Build with `npm run build:pages`, serve it with `npm run preview:pages`, and check `/portfolio/work/paneflo/`, refresh, screenshots, and return navigation.
-- Confirm every `dist/work/<project-id>/index.html` exists in the Pages build.
+- Confirm every `dist/work/<project-id>/index.html` and `dist/404.html` exist in the Pages build.
 - Open `portable/index.html` directly in Chrome and check local screenshots and hash-route navigation.
-- For hosting changes, repeat direct-link and refresh checks on the deployed website.
+- For hosting changes, repeat direct-link and refresh checks on the deployed website, and open an unknown path such as `/portfolio/missing/` and an unknown project such as `/portfolio/work/missing/` to confirm the site loads and lands on the homepage.

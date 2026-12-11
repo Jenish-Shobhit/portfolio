@@ -10,7 +10,7 @@ The portfolio is a static React application built with Vite. It renders public c
 - `/work/:id` renders the shared `src/pages/ProjectPage.jsx` layout using the matching project record.
 - Other paths render the homepage.
 
-Hosted builds use `BrowserRouter` with Vite's configured base path. Files opened through `file:` use `HashRouter`. `src/lib/navigation.js` provides homepage section links for these contexts, and `src/lib/smoothScroll.js` manages scrolling and scroll locking.
+Hosted builds use `BrowserRouter` with Vite's configured base path. Files opened through `file:` use `HashRouter`. `src/lib/navigation.js` defines the case-study route pattern and provides homepage section links for these contexts, and `src/lib/smoothScroll.js` manages scrolling and scroll locking. The page title, the navigation bar, and the galaxy renderer decide whether a path is a case study with `caseStudyAt()` from that file. It uses React Router's `matchRoutes`, so it accepts the trailing slash GitHub Pages adds and decodes percent-encoded paths the same way `<Routes>` does; any path it does not resolve gets the homepage's navigation and galaxy, matching the homepage that `<Routes>` renders there.
 
 ## Content and assets
 
@@ -22,13 +22,13 @@ Each project uses dark and light PNG screenshots in `public/assets/previews/`. T
 
 `src/components/` contains page sections and reusable interactions, including mobile navigation, screenshot comparisons, video dialogs, and the walkthrough deck. `src/lib/useDialogFocus.js` centralizes dialog focus behavior.
 
-The Mission Control visualization and D agent conversation are client-side illustrations. The voice walkthrough presents authored content about the development process; it does not access the microphone or call an AI API.
+The Mission Control visualization and D agent conversation are client-side illustrations. The process walkthrough presents authored content about how the site is built and shipped, which [process.md](process.md) describes in full; it does not call an AI API.
 
 ## Graphics and styling
 
 `src/components/Universe.jsx` dynamically imports the Three.js renderer in `src/three/universe.js`. Particle sampling, shaders, and scroll states live in `src/three/`; `universeBus.js` coordinates the renderer with page content. Shaders are GLSL strings tagged with `glsl` so editors can highlight them. The renderer is emitted as a separate chunk in hosted builds. A readable fallback is available if initialization fails.
 
-Other Canvas interactions and lifecycle helpers live in `src/lib/`. The rule is that components clean up their listeners, observers, animation loops, and graphics instances on unmount. Two known exceptions remain: `Projects.jsx` adds a `load` listener to each project card image (`.tilt-media img`) that its cleanup does not remove, and the `Counter` count-up in `About.jsx` starts a `requestAnimationFrame` loop that its cleanup does not cancel. Reduced-motion behavior is handled in the renderer, scroll helper, and CSS.
+Other Canvas interactions and lifecycle helpers live in `src/lib/`. The rule is that components clean up their listeners, observers, animation loops, timers, and graphics instances on unmount; the renderer's `dispose()` also releases its post-processing passes. `tests/cleanup.test.mjs` is a static guard for part of this rule: it fails when a source file adds an event listener type it never removes, or requests animation frames without ever cancelling one. It reads source text only, so it cannot confirm that the same function is removed or that timers are cleared. Reduced-motion behavior is handled in the renderer, scroll helper, and CSS.
 
 `spaceStates.js` holds one galaxy pose for each page section. In a pose, `x` and `y` are offsets in half-viewports, `z` is depth, `s` is scale, `tilt` and `roll` are angles in radians, and `dim` is brightness. The renderer blends between poses as sections cross the middle of the viewport. It ignores resizes that report a zero-sized canvas, which DevTools and orientation changes can produce briefly.
 
@@ -39,7 +39,7 @@ Other Canvas interactions and lifecycle helpers live in `src/lib/`. The rule is 
 `vite.config.js` defines three build variants:
 
 - Root hosting uses normal browser routes and `/` asset paths.
-- GitHub Pages uses `/portfolio/` and generates a static entry page for each project.
+- GitHub Pages uses `/portfolio/`, generates a static entry page for each project, and copies the entry page to `404.html` so unknown paths load the site instead of GitHub's error page.
 - Portable output inlines JavaScript and CSS and uses relative media paths.
 
 `eslint.config.js` lints JavaScript, JSX, and CSS. A local rule rejects every comment, including GLSL comments inside the shader strings, which is why this document carries explanations that would otherwise sit beside the code. Lint does not read HTML. `tests/markup.test.mjs` fails if `index.html` contains an HTML comment (`<!--`), but nothing checks for `//` or `/* */` comments inside an inline `<script>` or `<style>` there.

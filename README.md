@@ -84,7 +84,7 @@ The verification workflow runs the same steps on every pull request. Browser che
 ```text
 .claude/          Claude Code settings, the lint-on-edit hook, and reviewer agents
 .github/          Issue forms, contributor support, and CI workflows
-docs/             Build guide, architecture, QA, review process, and source provenance
+docs/             Build guide, architecture, QA, process, review, and source provenance
 public/           Favicon and sixteen local project screenshots
 src/
   components/     Page sections, navigation, dialogs, and interactions
@@ -117,6 +117,7 @@ The application includes no analytics, accounts, or backend. Google Fonts suppli
 - [Development and deployment](docs/building.md): prerequisites, build variants, hosting, and troubleshooting.
 - [Architecture](docs/architecture.md): application structure, content, routing, graphics, and integrations.
 - [Manual QA](docs/QA.md): browser checks for navigation, interaction, accessibility, and deployment.
+- [Process](docs/process.md): how a change goes from the owner's brief to the live site, with the roles, guardrails, and a worked example.
 - [Pull request review](docs/review.md): the two reviewer agents, their checklists, and the steps before every merge.
 - [Verification record](docs/verification.md): completed checks and known limitations.
 - [Source provenance](docs/recovery.md): recovery of the original owner-authorized source and assets.

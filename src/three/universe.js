@@ -237,6 +237,7 @@ export function createUniverse(container, { getMode, onLost, onReady }) {
   };
 
   let raf;
+  const reforms = new Set();
   let last = performance.now();
   const t0 = last;
   const tick = (now) => {
@@ -343,11 +344,15 @@ export function createUniverse(container, { getMode, onLost, onReady }) {
     speakAgain() {
       const now = performance.now();
       s.tw = { from: s.morph, to: 0, at: now, dur: 900 };
-      setTimeout(() => (s.tw = { from: s.morph, to: 1, at: performance.now(), dur: 2400 }), 1300);
+      const reform = setTimeout(() => {
+        reforms.delete(reform);
+        s.tw = { from: s.morph, to: 1, at: performance.now(), dur: 2400 };
+      }, 1300);
+      reforms.add(reform);
     },
-    debug: () => ({ scatter: s.scatter, morph: s.morph, pose: { ...s.pose }, degraded: s.degraded, warp: s.warp }),
     dispose() {
       cancelAnimationFrame(raf);
+      reforms.forEach(clearTimeout);
       renderer.domElement.removeEventListener("webglcontextlost", onLostCtx);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
@@ -359,6 +364,7 @@ export function createUniverse(container, { getMode, onLost, onReady }) {
       dust.geometry.dispose();
       starMat.dispose();
       dustMat.dispose();
+      composer.passes.forEach((pass) => pass.dispose());
       composer.dispose();
       renderer.dispose();
       renderer.domElement.remove();

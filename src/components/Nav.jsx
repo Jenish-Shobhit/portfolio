@@ -3,14 +3,14 @@ import { Link, useLocation } from "react-router-dom";
 import { Github, Linkedin, Mail, Menu } from "lucide-react";
 import MobileMenu from "./MobileMenu";
 import { scrollToId } from "../lib/smoothScroll";
-import { homeSection } from "../lib/navigation";
+import { caseStudyAt, homeSection } from "../lib/navigation";
 
 export const LINKS = [
   ["projects", "work", "Projects"],
   ["about", "about", "About"],
   ["ai", "method", "AI"],
   ["words", "words", "Words"],
-  ["voice", "voice", "Voice"],
+  ["build", "process", "Build"],
   ["contact", "contact", "Contact"],
 ];
 
@@ -48,7 +48,7 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   const barRef = useRef(null);
-  const home = useLocation().pathname === "/";
+  const home = !caseStudyAt(useLocation().pathname);
   const active = useActive(home);
   useEffect(() => {
     const onScroll = () => {

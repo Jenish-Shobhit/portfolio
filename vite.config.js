@@ -9,6 +9,7 @@ function pagesEntries() {
     name: 'pages-entries',
     writeBundle(output) {
       const html = readFileSync(resolve(output.dir, 'index.html'), 'utf8');
+      writeFileSync(resolve(output.dir, '404.html'), html);
       for (const { id } of PROJECTS) {
         const dir = resolve(output.dir, 'work', id);
         mkdirSync(dir, { recursive: true });
